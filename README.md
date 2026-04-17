@@ -92,10 +92,3 @@ The database uses **SQLite** through **Prisma ORM**, consisting of two primary m
 * Introduction of persistent Redis-based queuing for scheduling routine background checks.
 * Expansion of Traceroute visibility.
 * Integration of WebSockets (or Polling via React Query) for real-time latency graphing.
-
----
-### Academic Demo Script (2 Minutes)
-1. **Introduction**: Briefly explain that the dashboard orchestrates layer 3/4/7 checks securely. Emphasize the containerization aspect ensuring zero 'it works on my machine' anomalies.
-2. **Dashboard Overview**: Launch the app and show standard UI.
-3. **Execution**: Add `1.1.1.1` and `example.com`. Explain input sanitization blocks malicious inputs like `a; rm -rf /`. Click "Run Checks".
-4. **Data Review**: Navigate to the details page, review latency and status logs stored in SQLite. Show the `/debug` route to inspect server topography.
