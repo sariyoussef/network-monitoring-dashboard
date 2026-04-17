@@ -1,0 +1,29 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Target {
+  id        String   @id @default(uuid())
+  host      String   // hostname or IP
+  name      String?  // optional user-friendly name
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  checks    CheckResult[]
+}
+
+model CheckResult {
+  id        String   @id @default(uuid())
+  targetId  String
+  target    Target   @relation(fields: [targetId], references: [id], onDelete: Cascade)
+  type      String   // "PING", "PORT", "HTTP", "DNS"
+  status    String   // "UP", "DOWN", "ERROR"
+  latencyMs Int?
+  details   String?  // JSON string or extra info
+  createdAt DateTime @default(now())
+}
